@@ -1,214 +1,152 @@
-<!--
-fund-admin-ai-site.html
-Single-file HTML/CSS/JS template for an AI Fund Administration landing site.
-How to use:
-1. Replace placeholders (SITE_TITLE, YOUR_NAME, FORM_ACTION) below.
-2. Upload this file to GitHub and deploy to Netlify or GitHub Pages, or drop into any static host.
-3. For contact form: sign up for Formspree (https://formspree.io) or use Netlify Forms and replace FORM_ACTION accordingly.
-
-Notes:
-- This is intentionally lightweight and mobile-responsive.
-- All styling is included below (no external frameworks required).
-- Edit content and images as needed.
---> 
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI Fund Admin — SITE_TITLE</title>
-  <meta name="description" content="AI tools to automate NAV close, valuation, reconciliations, and investor reporting for fund administrators and asset managers.">
-  <link rel="icon" href="data:;base64,iVBORw0KGgo="> <!-- tiny placeholder -->
-  <style>
-    :root{--accent:#0b63ff;--muted:#6b7280;--bg:#ffffff;--card:#f8fafc;--radius:14px}
-    *{box-sizing:border-box}
-    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:#0f172a; background:linear-gradient(180deg,#fbfdff 0%,#ffffff 100%)}
-    header{backdrop-filter:saturate(120%) blur(6px);position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.6);border-bottom:1px solid #eef2f7}
-    .wrap{max-width:1100px;margin:0 auto;padding:28px}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#00b3ff);color:white;font-weight:700}
-    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:500}
-    .hero{display:grid;grid-template-columns:1fr;gap:24px;padding:48px 0}
-    .hero-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
-    .eyebrow{color:var(--accent);font-weight:700}
-    h1{font-size:28px;margin:8px 0 10px;line-height:1.05}
-    p.lead{color:var(--muted);margin:0 0 18px}
-    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{padding:12px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
-    .btn-primary{background:var(--accent);color:white}
-    .btn-ghost{background:transparent;border:1px solid #e6eefc;color:var(--accent)}
-    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(11,99,255,0.06)}
-    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
-    .feature{background:white;padding:16px;border-radius:10px;border:1px solid #f1f5f9}
-    .grid-two{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
-    .small{font-size:13px;color:var(--muted)}
-    footer{border-top:1px solid #eef2f7;padding:28px 0;margin-top:40px}
-    .center{text-align:center}
-    form input, form textarea{width:100%;padding:10px;border:1px solid #e6eefc;border-radius:8px;margin-bottom:8px}
-    .muted{color:var(--muted)}
-    @media(min-width:860px){
-      .hero-grid{grid-template-columns:1fr 440px}
-      h1{font-size:36px}
-      .hero{padding:68px 0}
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iFunMath — Full Russian Math</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; margin:0; background:#f0f4f8; color:#333; }
+  header { background:#6fadf7; color:white; text-align:center; padding:2rem 1rem; }
+  header h1 { margin:0; font-size:2rem; }
+  main { padding:1.5rem; max-width:1000px; margin:auto; }
+  section { background:white; border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+  h2 { color:#004080; }
+  select, input, textarea { width:100%; padding:0.8rem; margin-top:0.5rem; border-radius:6px; border:1px solid #cbd6e2; font-size:1rem; }
+  button { background:#4f8ef7; border:none; color:white; padding:1rem; font-size:1.2rem; border-radius:8px; cursor:pointer; margin-top:0.8rem; }
+  button:hover { background:#2f75e2; }
+  .question-box { background:#f9fcff; border-radius:8px; padding:1rem; margin-top:1rem; }
+  .solution { margin-top:0.5rem; padding:0.5rem; background:#eef; border-left:3px solid #004080; display:none; }
+  .contact { background:#f0f4f8; padding:2rem; border-radius:12px; }
+  label { display:block; margin-top:0.5rem; }
+  .small.muted { font-size:0.85rem; color:#555; }
+  #welcome { text-align:center; margin-bottom:2rem; }
+  #welcome img { max-width:150px; display:block; margin:auto; }
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand">
-        <div class="logo">AI</div>
-        <div>
-          <div style="font-weight:700">AI Fund Admin</div>
-          <div style="font-size:12px;color:var(--muted)">Automation for NAV, valuation & reconciliations</div>
-        </div>
-      </div>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Fund Administration • AI Automation</div>
-          <h1>Automate quarterly NAV close, valuation & reconciliations — accurately and fast.</h1>
-          <p class="lead">We provide AI-driven tooling and workflows purpose-built for fund administrators and asset managers. Reduce close time, eliminate reconciliation drift, and standardize valuations with audit-ready outputs.</p>
-          <div class="cta-row">
-            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Demo</button>
-            <a class="btn btn-ghost" href="#services">See Services</a>
-          </div>
+<header>
+  <h1>iFunMath Learning Center</h1>
+  <p>Adaptive Russian Math Platform (Grades 1–12)</p>
+</header>
 
-          <div class="features" style="margin-top:18px">
-            <div class="feature">
-              <strong>Quarterly NAV Close</strong>
-              <div class="small muted">Automation of sub-ledger adjustments, fee accruals, and P&L rollforwards.</div>
-            </div>
-            <div class="feature">
-              <strong>Valuation Workflows</strong>
-              <div class="small muted">Model-based valuation, support for Level 3 assets, and documentation for ASC 820.</div>
-            </div>
-            <div class="feature">
-              <strong>Reconciliations</strong>
-              <div class="small muted">Capital account & investor statement reconciliation with exception marking and audit trail.</div>
-            </div>
-            <div class="feature">
-              <strong>Regulatory & Reporting</strong>
-              <div class="small muted">Regulatory filing support and formatted outputs for auditors and regulators.</div>
-            </div>
-          </div>
-        </div>
+<main>
 
-        <aside class="card">
-          <div style="font-weight:700;margin-bottom:6px">Get started with a quick health check</div>
-          <div class="small muted">Book a 20‑minute consultation to identify quick wins in your NAV process.</div>
-          <div style="margin-top:12px">
-            <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Example quick outcomes</div>
-            <ul style="margin:0 0 12px 18px;color:var(--muted)">
-              <li>Close time reduced by up to 60%</li>
-              <li>Fewer manual journal adjustments</li>
-              <li>Standardized valuation packets</li>
-            </ul>
-            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Demo</button>
-          </div>
-        </aside>
-      </div>
-    </section>
+<section id="welcome">
+  <h2>Welcome, Alyson!</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/en/9/98/Pikachu.png" alt="Pikachu">
+</section>
 
-    <section id="services">
-      <div style="margin-top:6px;font-weight:700">Services</div>
-      <div class="grid-two" style="margin-top:12px">
-        <div>
-          <p class="small muted">We offer modular tools and consulting to fit your operations.</p>
-          <div style="margin-top:8px">
-            <h3>1. NAV Close Automation</h3>
-            <p class="muted small">Data ingestion, exception handling, automated journals, and a close checklist that integrates with your general ledger.</p>
+<section id="practice">
+  <h2>Start a Practice Session</h2>
 
-            <h3 style="margin-top:12px">2. Valuation & Model Management</h3>
-            <p class="muted small">Support for Level 1–3 assets, modeled valuations with traceable inputs, and GAAP/IFRS alignment.</p>
+  <label for="grade">Choose Grade Level:</label>
+  <select id="grade">
+    <option value="1">Grade 1</option>
+    <option value="2">Grade 2</option>
+    <option value="3">Grade 3</option>
+    <option value="4">Grade 4</option>
+    <option value="5">Grade 5</option>
+    <option value="6">Grade 6</option>
+    <option value="7">Grade 7</option>
+    <option value="8">Grade 8</option>
+    <option value="9">Grade 9</option>
+    <option value="10">Grade 10</option>
+    <option value="11">Grade 11</option>
+    <option value="12">Grade 12</option>
+  </select>
 
-            <h3 style="margin-top:12px">3. Investor Statement Reconciliation</h3>
-            <p class="muted small">Automated matching and variance reporting across investor ledgers, with downloadable proof packs for auditors.</p>
+  <label for="mode">Choose Mode:</label>
+  <select id="mode">
+    <option value="standard">Standard Math</option>
+    <option value="russian">Russian Math</option>
+  </select>
 
-            <h3 style="margin-top:12px">4. Regulatory & Filing Support</h3>
-            <p class="muted small">Pre-built report templates and outputs for statutory filings and regulatory entities.</p>
-          </div>
-        </div>
+  <label for="topic">Choose Topic:</label>
+  <select id="topic">
+    <option value="arithmetic">Arithmetic</option>
+    <option value="fractions">Fractions</option>
+    <option value="geometry">Geometry</option>
+    <option value="word">Word Problems</option>
+  </select>
 
-        <div>
-          <div class="card">
-            <div style="font-weight:700">Technical highlights</div>
-            <ul style="margin:8px 0 0 18px;color:var(--muted)">
-              <li>Connectors for CSV, SFTP, and common fund admin platforms</li>
-              <li>Audit-ready logs & versioning</li>
-              <li>Extensible rules engine for exceptions</li>
-              <li>Export to Excel/PDF for auditors</li>
-            </ul>
-          </div>
+  <button id="startBtn">Start Practice</button>
+  <div id="timer" style="margin-top:1rem; font-weight:bold;"></div>
+  <div id="questions"></div>
+  <div id="results"></div>
+</section>
 
-          <div class="card" style="margin-top:12px">
-            <div style="font-weight:700">Pricing</div>
-            <div class="muted small">Custom pricing — contact us for a tailored quote. Volume discounts and managed service options available.</div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact">
+    <form action="https://formspree.io/f/xovnvdnk" method="POST">
+      <label class="small muted">Full name</label>
+      <input type="text" name="name" placeholder="Jane Doe" required>
+      <label class="small muted">Company / Role</label>
+      <input type="text" name="company" placeholder="Acme Capital" required>
+      <label class="small muted">Email</label>
+      <input type="email" name="email" placeholder="you@company.com" required>
+      <label class="small muted">Message / Brief description</label>
+      <textarea name="message" rows="5" placeholder="How can we help?" required></textarea>
+      <button type="submit">Send Request</button>
+    </form>
+  </div>
+</section>
 
-    <section id="about" style="margin-top:28px">
-      <div style="font-weight:700">About</div>
-      <div style="display:flex;gap:18px;margin-top:12px;align-items:center">
-        <img src="https://via.placeholder.com/96" alt="Founder" style="width:96px;height:96px;border-radius:12px;object-fit:cover">
-        <div>
-          <div style="font-weight:700">YOUR NAME — Founder</div>
-          <div class="small muted">Former audit & fund accounting professional with experience in private equity, credit funds, and asset management systems. Combining accounting rigor with machine learning-driven automation.</div>
-          <div style="margin-top:8px;font-size:13px;color:var(--muted)">Located in West Coast • Available for demos</div>
-        </div>
-      </div>
-    </section>
+</main>
 
-    <section id="contact" style="margin-top:28px">
-      <div style="font-weight:700">Contact / Request a Demo</div>
-      <div style="margin-top:10px;max-width:680px">
-        <!-- Replace the form action with your Formspree endpoint (https://formspree.io/f/YOUR_ID) or Netlify form setup -->
-        <form action="https://formspree.io/f/xovnvdnk" method="POST">
-          <label class="small muted">Full name</label>
-          <input type="text" name="name" placeholder="Jane Doe" required>
+<script>
+const startBtn = document.getElementById('startBtn');
+const questionsDiv = document.getElementById('questions');
+const resultsDiv = document.getElementById('results');
+const timerDiv = document.getElementById('timer');
+let timer;
+let difficultyLevel = 1;
 
-          <label class="small muted">Company / Role</label>
-          <input type="text" name="company" placeholder="Acme Capital" required>
+// Expanded problem bank: Grades 1–12 (Grades 6–12 have sample problems, can add more)
+const problemBank = {
+  1: { arithmetic:[{q:'2+3=?',a:'5',steps:['2+3=5']}], fractions:[{q:'1/2+1/2=?',a:'1',steps:['1/2+1/2=1']}], geometry:[{q:'Square 2 side, area?',a:'4',steps:['2*2=4']}], word:[] },
+  2: { arithmetic:[{q:'7+5=?',a:'12',steps:['7+5=12']}], fractions:[{q:'1/3+1/6=?',a:'1/2',steps:['1/3=2/6','2/6+1/6=3/6=1/2']}], geometry:[{q:'Triangle base4 height3, area?',a:'6',steps:['1/2*4*3=6']}], word:[] },
+  3: { arithmetic:[{q:'12+8=?',a:'20',steps:['12+8=20']}], fractions:[{q:'2/3+1/6=?',a:'5/6',steps:['2/3=4/6','4/6+1/6=5/6']}], geometry:[{q:'Circle r3, area?',a:'28.27',steps:['π*3^2≈28.27']}], word:[] },
+  4: { arithmetic:[{q:'15+7=?',a:'22',steps:['15+7=22']},{q:'20-9=?',a:'11',steps:['20-9=11']},{q:'3*4=?',a:'12',steps:['3*4=12']}],
+       fractions:[{q:'1/2 + 1/4 = ?',a:'3/4',steps:['1/2=2/4','2/4+1/4=3/4']},{q:'3/5-1/5=?',a:'2/5',steps:['3/5-1/5=2/5']}],
+       geometry:[{q:'Rectangle 5x7, area?',a:'35',steps:['5*7=35']},{q:'Square side 6, perimeter?',a:'24',steps:['4*6=24']}],
+       word:[{q:'Anna has 5 apples, buys 3 more, how many?',a:'8',steps:['5+3=8']},{q:'John read 10 pages, then 5 more, total pages?',a:'15',steps:['10+5=15']}] },
+  5: { arithmetic:[{q:'23+17=?',a:'40',steps:['23+17=40']},{q:'45-19=?',a:'26',steps:['45-19=26']}],
+       fractions:[{q:'2/3+1/4=?',a:'11/12',steps:['2/3=8/12','1/4=3/12','8/12+3/12=11/12']},{q:'5/6-1/3=?',a:'1/2',steps:['1/3=2/6','5/6-2/6=3/6=1/2']}],
+       geometry:[{q:'Triangle base6 height4, area?',a:'12',steps:['1/2*6*4=12']},{q:'Rectangle 8x5, perimeter?',a:'26',steps:['2*(8+5)=26']}],
+       word:[{q:'If 3 pencils cost $6, how much 5 pencils?',a:'10',steps:['$6/3=2 per pencil','5*2=10']},{q:'A car travels 60km/h, how far in 2h?',a:'120',steps:['60*2=120']}] },
+  6: { arithmetic:[{q:'125+78=?',a:'203',steps:['125+78=203']},{q:'250-87=?',a:'163',steps:['250-87=163']}],
+       fractions:[{q:'3/4+2/5=?',a:'23/20',steps:['3/4=15/20','2/5=8/20','15/20+8/20=23/20']}],
+       geometry:[{q:'Rectangle 12x7, area?',a:'84',steps:['12*7=84']},{q:'Square 9 side, perimeter?',a:'36',steps:['4*9=36']}],
+       word:[{q:'A tank has 150L water, loses 45L, remaining?',a:'105',steps:['150-45=105']}] },
+  7: { arithmetic:[{q:'345+276=?',a:'621',steps:['345+276=621']}],
+       fractions:[{q:'7/8-3/4=?',a:'1/8',steps:['3/4=6/8','7/8-6/8=1/8']}],
+       geometry:[{q:'Triangle base10 height6, area?',a:'30',steps:['1/2*10*6=30']}],
+       word:[{q:'If 5 boxes have 12 items each, total?',a:'60',steps:['5*12=60']}] },
+  8: { arithmetic:[{q:'789+432=?',a:'1221',steps:['789+432=1221']}],
+       fractions:[{q:'5/6+2/3=?',a:'3/2',steps:['2/3=4/6','5/6+4/6=9/6=3/2']}],
+       geometry:[{q:'Square 15 side, area?',a:'225',steps:['15*15=225']}],
+       word:[{q:'A train goes 60km/h 3h, distance?',a:'180',steps:['60*3=180']}] },
+  9: { arithmetic:[{q:'2345+678=?',a:'3023',steps:['2345+678=3023']}],
+       fractions:[{q:'7/10+2/5=?',a:'11/10',steps:['2/5=4/10','7/10+4/10=11/10']}],
+       geometry:[{q:'Rectangle 20x15, area?',a:'300',steps:['20*15=300']}],
+       word:[{q:'A book has 120 pages, read 45, remaining?',a:'75',steps:['120-45=75']}] },
+  10: { arithmetic:[{q:'4567+789=?',a:'5356',steps:['4567+789=5356']}],
+        fractions:[{q:'5/8+3/4=?',a:'11/8',steps:['3/4=6/8','5/8+6/8=11/8']}],
+        geometry:[{q:'Circle r12, area?',a:'452.16',steps:['π*12^2≈452.16']}],
+        word:[{q:'A store sells 24 candies packs, 3 packs left, sold?',a:'21',steps:['24-3=21']}] },
+  11: { arithmetic:[{q:'12345+6789=?',a:'19134',steps:['12345+6789=19134']}],
+        fractions:[{q:'7/12+5/8=?',a:'53/24',steps:['7/12=14/24','5/8=15/24','14/24+15/24=29/24']}],
+        geometry:[{q:'Square 20 side, area?',a:'400',steps:['20*20=400']}],
+        word:[{q:'If 3 workers finish job in 4h, 6 workers?',a:'2',steps:['Work is proportional','4*3/6=2']}] },
+  12: { arithmetic:[{q:'23456+7890=?',a:'31346',steps:['23456+7890=31346']}],
+        fractions:[{q:'11/15+7/10=?',a:'37/30',steps:['11/15=22/30','7/10=21/30','22/30+21/30=43/30']}],
+        geometry:[{q:'Rectangle 30x25, area?',a:'750',steps:['30*25=750']}],
+        word:[{q:'Car travels 80km/h 3.5h, distance?',a:'280',steps:['80*3.5=280']}] }
+};
 
-          <label class="small muted">Email</label>
-          <input type="email" name="email" placeholder="you@company.com" required>
+// Helper
+function pickRandom(array){ return array[Math.floor(Math.random()*array.length)]; }
 
-          <label class="small muted">Message / Brief description</label>
-          <textarea name="message" rows="5" placeholder="How can we help? (e.g., NAV close pain points)" required></textarea>
-
-          <div style="display:flex;gap:8px;align-items:center">
-            <button type="submit" class="btn btn-primary">Send Request</button>
-            <div class="small muted">Or email: <a href="mailto:you@yourdomain.com">you@yourdomain.com</a></div>
-          </div>
-        </form>
-
-        <div style="margin-top:12px;font-size:13px;color:var(--muted)">Privacy: we will only use your information to respond to your inquiry.</div>
-      </div>
-    </section>
-
-    <footer style="margin-top:40px">
-      <div class="wrap center">
-        <div class="small muted">© <span id="year"></span> AI Fund Admin — Built by SITE_OWNER</div>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    // Small JS helpers; replace SITE_OWNER and TITLE programmatically if you want
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+function start
